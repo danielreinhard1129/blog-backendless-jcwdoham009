@@ -1,6 +1,7 @@
 import { axiosInstance } from "@/lib/axios";
 import type { RegisterSchema } from "@/schemas/auth";
 import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 function useRegister() {
   return useMutation({
@@ -12,10 +13,10 @@ function useRegister() {
       });
     },
     onSuccess: () => {
-      alert("Register success!");
+      toast.success("Register success!");
     },
     onError: () => {
-      alert("Register failed!");
+      toast.error("Register failed!");
     },
   });
 }
